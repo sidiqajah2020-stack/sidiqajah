@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-saya
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-saya
+  template:
+    metadata:
+      labels:
+        app: web-saya
+    spec:
+      containers:
+      - name: web
+        image: nginx
+        ports:
+        - containerPort: 80

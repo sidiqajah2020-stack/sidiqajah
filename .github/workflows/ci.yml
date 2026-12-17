@@ -1,0 +1,18 @@
+name: CI - Cek Web Saya
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Cek apakah Docker bisa build
+        run: docker build -t web-saya:test .
+
+      - name: Kalau sukses, kasih kabar
+        run: echo "BUILD BERHASIL! Web kamu aman."
